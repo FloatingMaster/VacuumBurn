@@ -1,0 +1,7 @@
+[gd_resource type="CanvasTexture" load_steps=2 format=3 uid="uid://3q0h4roxhoot"]
+
+[ext_resource type="Texture2D" uid="uid://c8hpa2h2tuipp" path="res://Assets/Img/blue-smoke-center-black-background.jpg" id="1_fbv6d"]
+
+[resource]
+diffuse_texture = ExtResource("1_fbv6d")
+specular_texture = ExtResource("1_fbv6d")

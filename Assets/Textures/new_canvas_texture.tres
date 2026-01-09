@@ -1,0 +1,6 @@
+[gd_resource type="CanvasTexture" load_steps=2 format=3 uid="uid://cjfjicmay73kq"]
+
+[ext_resource type="Texture2D" uid="uid://c8hpa2h2tuipp" path="res://Assets/Img/blue-smoke-center-black-background.jpg" id="1_jdemo"]
+
+[resource]
+diffuse_texture = ExtResource("1_jdemo")

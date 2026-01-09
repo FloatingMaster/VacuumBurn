@@ -1,0 +1,14 @@
+{
+    "tasks": [
+        {
+            "label": "build",
+            "command": "dotnet",
+            "type": "process",
+            "args": [
+                "build",
+                "${workspaceFolder}/2D Game.sln"
+            ],
+            "problemMatcher": "$msCompile"
+        }
+    ]
+}

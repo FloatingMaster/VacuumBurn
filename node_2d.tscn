@@ -1,0 +1,69 @@
+[gd_scene load_steps=8 format=3 uid="uid://b53or5ci05onu"]
+
+[ext_resource type="Texture2D" uid="uid://bnfkotp8kwonx" path="res://Assets/Textures/grid.jpg" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://ugcey0qe8vnd" path="res://Assets/Textures/rocket-png-40794.png" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://bf2kf7bpdxbio" path="res://character_body_2d.gd" id="2_epypp"]
+[ext_resource type="Texture2D" uid="uid://2kqsf5gqggqs" path="res://Assets/Img/blue-smoke-center-black-background-resized.png" id="4_0hol4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_epypp"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q6r6c"]
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_epypp"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+script = ExtResource("2_epypp")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+texture_repeat = 2
+ignore_rotation = false
+limit_enabled = false
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CharacterBody2D/Camera2D"]
+visible = false
+offset_left = 830.0
+offset_top = -503.0
+offset_right = 915.0
+offset_bottom = -468.0
+text = "asd123"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("CapsuleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+z_index = 1
+texture = ExtResource("2_0e48y")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="CharacterBody2D"]
+visible = false
+emitting = false
+amount = 6
+texture = ExtResource("4_0hol4")
+lifetime = 4.0
+interp_to_end = 1.0
+visibility_rect = Rect2(-50, 0, 100, 200)
+local_coords = true
+trail_enabled = true
+trail_lifetime = 1.0
+trail_sections = 3
+trail_section_subdivisions = 1
+process_material = SubResource("ParticleProcessMaterial_q6r6c")
+
+[node name="Parallax2D" type="Parallax2D" parent="CharacterBody2D"]
+texture_repeat = 2
+repeat_times = 2
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+texture_repeat = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+z_index = -100
+texture_repeat = 2
+material = SubResource("CanvasItemMaterial_epypp")
+texture = ExtResource("1_wtcfe")
